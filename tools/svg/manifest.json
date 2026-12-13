@@ -1,0 +1,51 @@
+[
+  {
+    "src": "tile_cave_dirt.svg",
+    "out": "assets/sprites/world/tile_cave_dirt.png",
+    "mode": "tile",
+    "size": 32,
+    "colours": 20,
+    "note": "Cavern body rock on levels 2-10. Replaces a placeholder with CAVE DIRT written on it."
+  },
+  {
+    "src": "tile_cave_dirt.svg",
+    "out": "assets/sprites/world/tile_cave_dirt_1.png",
+    "mode": "tile",
+    "size": 32,
+    "colours": 20,
+    "rotate": 90,
+    "note": "Variant. TerrainBatch picks one of four per cell so the crack network stops reading as a lattice."
+  },
+  {
+    "src": "tile_cave_dirt.svg",
+    "out": "assets/sprites/world/tile_cave_dirt_2.png",
+    "mode": "tile",
+    "size": 32,
+    "colours": 20,
+    "rotate": 180
+  },
+  {
+    "src": "tile_cave_dirt.svg",
+    "out": "assets/sprites/world/tile_cave_dirt_3.png",
+    "mode": "tile",
+    "size": 32,
+    "colours": 20,
+    "rotate": 270
+  },
+  {
+    "src": "tile_cave_surface.svg",
+    "out": "assets/sprites/world/tile_cave_surface.png",
+    "mode": "tileX",
+    "size": 32,
+    "colours": 22,
+    "note": "Walkable top row of a cavern. Wraps horizontally only: a vertical wrap would carry the lit rim to the bottom edge."
+  },
+  {
+    "src": "tile_cave_bedrock.svg",
+    "out": "assets/sprites/world/tile_cave_bedrock.png",
+    "mode": "tile",
+    "size": 32,
+    "colours": 18,
+    "note": "The floor of the world. Angular where the rock above is rounded, so it reads as stop without a label."
+  }
+]

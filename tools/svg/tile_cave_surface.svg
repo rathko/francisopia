@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- The walkable top row of a cavern level. Replaces a placeholder with the words
+       "CAVE SURFACE" painted on it.
+
+       NO BAKED GRASS. The old art carried a grass strip whose pixels ran to
+       (236,255,182) — so saturated that no multiplicative tint could neutralise it,
+       which is why two levels in LevelLayout set surface_tile to the DIRT tile just to
+       escape it, and why the Moon grew grass. The accent is left to the per-cell tufts
+       TerrainBatch already draws, which are tinted per level and can therefore read as
+       grass, frost or ash as the level asks.
+
+       Below the lip this is the same low-contrast rock vocabulary as tile_cave_dirt,
+       so a surface cell and the cell under it read as one wall. See that file for why
+       a 32px tile must stay nearly flat.
+
+       tileX: wrapped horizontally only. A vertical wrap would carry the lit top rim
+       around to the bottom edge and every row below would glow along its base. -->
+  <defs>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6d6456"/>
+      <stop offset="0.30" stop-color="#574e44"/>
+      <stop offset="1" stop-color="#4e463d"/>
+    </linearGradient>
+  </defs>
+  <rect data-layer="bg" width="32" height="32" fill="url(#face)"/>
+
+  <!-- The lit lip. Bumps cross both sides so the ridge runs unbroken along a level.
+       KEPT DARK ON PURPOSE, twice over. Version one used #b8a98f and read on screen as
+       a painted stripe rather than an edge catching light. And LevelLayout multiplies
+       this tile: the Moon wants roughly a 1.9x blue to turn warm rock grey, so a lip
+       whose channels already sit near 184 clamps to flat white and the level loses its
+       horizon line entirely. Peak here is about 150, which leaves that headroom.
+       The bumps are also uneven in height, because a rim of constant thickness is the
+       other half of why the first attempt looked drawn on. -->
+  <path d="M-4 3.4 Q3 1.6 8 3.0 Q13 1.2 18 2.8 Q24 1.5 29 3.2 Q33 2.0 36 3.0 L36 0 L-4 0 Z" fill="#7d7260"/>
+  <path d="M-4 4.4 Q3 2.4 8 4.0 Q13 2.0 18 3.6 Q24 2.3 29 4.3 Q33 2.8 36 4.1 L36 3.0 Q33 2.0 29 3.2 Q24 1.5 18 2.8 Q13 1.2 8 3.0 Q3 1.6 -4 3.4 Z" fill="#7c7260"/>
+  <path d="M-4 6.2 Q3 4.6 8 5.8 Q13 4.0 18 5.4 Q24 4.3 29 6.0 Q33 4.8 36 5.9 L36 4.1 Q33 2.8 29 4.3 Q24 2.3 18 3.6 Q13 2.0 8 4.0 Q3 2.4 -4 4.4 Z" fill="#5d5548" opacity="0.7"/>
+  <!-- a few chips out of the edge: the rim should not be one unbroken thickness -->
+  <g fill="#6a6153">
+    <rect x="5" y="2" width="2" height="2"/><rect x="15" y="1" width="2" height="2"/>
+    <rect x="26" y="2" width="2" height="2"/>
+  </g>
+
+  <!-- broad blotches through the body, same low-contrast treatment as the dirt tile -->
+  <g>
+    <path d="M-5 11 Q4 8 12 12 Q17 17 11 21 Q3 24 -4 19 Q-8 15 -5 11 Z" fill="#524a40"/>
+    <path d="M19 14 Q29 11 36 16 Q38 22 30 25 Q22 26 19 21 Q17 17 19 14 Z" fill="#48413a"/>
+    <path d="M4 25 Q13 22 20 27 Q23 32 16 35 Q7 37 1 31 Q-1 27 4 25 Z" fill="#4f473e"/>
+  </g>
+
+  <g stroke="#3b342d" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.9">
+    <path d="M-3 13 Q5 15 10 12 Q15 9 20 13 Q25 17 35 15"/>
+    <path d="M9 8 Q11 15 8 20 Q5 26 9 35"/>
+    <path d="M25 9 Q23 16 27 22 Q30 28 27 35"/>
+  </g>
+  <g stroke="#5b5247" stroke-width="0.6" fill="none" stroke-linecap="round" opacity="0.7">
+    <path d="M-3 14.2 Q5 16.2 10 13.2 Q15 10.2 20 14.2 Q25 18.2 35 16.2"/>
+  </g>
+
+  <g>
+    <ellipse cx="14" cy="19" rx="2.6" ry="1.8" fill="#574e44"/>
+    <ellipse cx="13.6" cy="18.5" rx="1.9" ry="1.1" fill="#5f5649"/>
+    <ellipse cx="28" cy="29" rx="2.4" ry="1.7" fill="#564e44"/>
+    <ellipse cx="27.6" cy="28.5" rx="1.7" ry="1.0" fill="#5e5549"/>
+  </g>
+
+  <g fill="#443d35">
+    <rect x="5" y="9" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/>
+    <rect x="12" y="16" width="1" height="1"/><rect x="30" y="12" width="1" height="1"/>
+    <rect x="6" y="23" width="1" height="1"/><rect x="22" y="24" width="1" height="1"/>
+    <rect x="17" y="31" width="1" height="1"/><rect x="2" y="17" width="1" height="1"/>
+  </g>
+  <g fill="#605648">
+    <rect x="16" y="8" width="1" height="1"/><rect x="26" y="17" width="1" height="1"/>
+    <rect x="9" y="27" width="1" height="1"/><rect x="31" y="22" width="1" height="1"/>
+  </g>
+</svg>
